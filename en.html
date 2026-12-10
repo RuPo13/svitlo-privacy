@@ -14,7 +14,7 @@
 <body>
 <p class="muted"><a href="./">Українська</a> · English</p>
 <h1>Privacy Policy</h1>
-<p class="muted">“Svitlo” app (ua.svitlo.puls)<br>Last updated: November 24, 2026</p>
+<p class="muted">“Svitlo” app (ua.svitlo.puls)<br>Last updated: December 10, 2026</p>
 
 <p>This policy explains what data the “Svitlo” app (the “App”) processes and how it is used. In short: we have no server of our own, we do not create user accounts, and we do not collect your personal data.</p>
 
@@ -34,8 +34,9 @@ Contact for privacy questions: <strong>conductordesistemasweb@gmail.com</strong>
 <h2>3. Network requests</h2>
 <ul>
   <li><strong>Telegram.</strong> To get the schedule, the App opens the public page of the channel you specified (<code>t.me/s/&lt;channel name&gt;</code>). Telegram, like any web server, can see your device's IP address and the channel name. We do not sign in to any Telegram account and have no access to your messages or contacts. Telegram's handling of this data is governed by <a href="https://telegram.org/privacy">Telegram's privacy policy</a>.</li>
-  <li><strong>Yasno (schedules for Dnipro).</strong> When you search for an address or load a schedule for Dnipro, the App sends the text you typed (city, street, building) and the selected address identifiers to the public <code>app.yasno.ua</code> API. The service can see your device's IP address. We send it no name or other data. Its handling is governed by Yasno's own policy.</li>
+  <li><strong>Yasno (schedules for Kyiv and Dnipropetrovsk region).</strong> When you search for an address or load a schedule for Kyiv or Dnipropetrovsk region, the App sends the text you typed (city, street, building) and the selected address identifiers to the public <code>app.yasno.ua</code> API. The service can see your device's IP address. We send it no name or other data. Its handling is governed by Yasno's own policy.</li>
   <li><strong>DTEK (schedules for Odesa).</strong> For Odesa, the App downloads the public schedule page at <code>dtek-oem.com.ua</code> and picks the relevant queue on the device. DTEK sees only the device's IP address, like any web server.</li>
+  <li><strong>Regional power company schedules (other regions).</strong> For other regions, the App downloads public schedule files: copies of regional power company data on GitHub (<code>raw.githubusercontent.com</code>) or the operator's own site (for example, <code>off.energy.mk.ua</code> for Mykolaiv region). These requests contain no address, only the region and queue in the file path; the server sees the device's IP address.</li>
   <li><strong>Purchases (RevenueCat).</strong> The App uses RevenueCat to manage subscriptions. RevenueCat receives an anonymous user identifier, purchase and trial information, and technical device data (platform, app version). Payment details (card, etc.) are handled by Google Play or the App Store; we never see them. See <a href="https://www.revenuecat.com/privacy">RevenueCat's privacy policy</a>.</li>
 </ul>
 
@@ -45,12 +46,22 @@ Contact for privacy questions: <strong>conductordesistemasweb@gmail.com</strong>
 <h2>4a. Calendar</h2>
 <p>If you allow calendar access, the App creates a separate calendar called “Світло — відключення” and adds outage events to it. The App does not use your other calendars' contents for its own purposes; calendar data stays on the device and is not sent anywhere. You can revoke access in system settings and delete the calendar manually.</p>
 
+<h2>4b. Location</h2>
+<p>Location is used only for the “📍 My address” button, which helps find your outage queue by address. The App asks for precise or approximate location permission only when you tap this button, and only while the App is open. There is no background location access.</p>
+<ul>
+  <li>The coordinates are passed once to the phone's system geocoder to get an address (city, street, building). On Android, the geocoder is provided by Google and governed by <a href="https://policies.google.com/privacy">Google's privacy policy</a>.</li>
+  <li>The App uses the resulting address the same way as one typed by hand: it looks up the queue with Yasno (section 3), and you can save it as an address.</li>
+  <li>Coordinates are not stored, not sent to the developer, and not tracked over time.</li>
+</ul>
+<p>You don't have to use the button; you can type the address instead. You can revoke the permission in system settings.</p>
+
 <h2>5. Clipboard</h2>
 <p>The App reads the clipboard only when you tap the paste button for the channel name, and writes to it only when you tap the copy button. Clipboard contents are not stored or sent anywhere.</p>
 
 <h2>6. What we do not do</h2>
 <ul>
-  <li>we do not collect your name, e-mail, phone number, location, contacts, or photos;</li>
+  <li>we do not collect your name, e-mail, phone number, contacts, or photos;</li>
+  <li>we do not store or track your location: coordinates are used once, only when you tap “📍 My address” yourself (section 4b);</li>
   <li>we do not show ads or use advertising identifiers;</li>
   <li>we do not use our own analytics or trackers;</li>
   <li>we do not sell or share data with third parties, other than the services in section 3 that are needed for the App to work.</li>
